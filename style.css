@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #111;
+  color: white;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#camera {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+#imageLayer {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  user-select: none;
+}
+
+#traceImage {
+  display: none;
+  width: 260px;
+  max-width: none;
+  opacity: 0.55;
+  pointer-events: none;
+  filter: contrast(1.08);
+}
+
+.topbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+
+.brand {
+  background: rgba(0,0,0,0.45);
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-weight: bold;
+  backdrop-filter: blur(8px);
+}
+
+.panel {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.62);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.uploadBtn {
+  display: block;
+  text-align: center;
+  background: white;
+  color: black;
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.uploadBtn input {
+  display: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 8px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #f2f2f2;
+  color: #111;
+}
+
+button:active, .uploadBtn:active {
+  transform: scale(0.98);
+}
+
+.hint {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  opacity: 0.78;
+  line-height: 1.35;
+}
+
+#message {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  right: 12px;
+  z-index: 6;
+  text-align: center;
+  background: rgba(0,0,0,0.62);
+  padding: 10px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.locked {
+  outline: 2px dashed rgba(255,255,255,0.35);
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AR Drawing Trace App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <video id="camera" autoplay playsinline muted></video>
+
+    <div id="imageLayer">
+      <img id="traceImage" alt="Your tracing image" />
+    </div>
+
+    <div class="topbar">
+      <div class="brand">AR Drawing Trace</div>
+      <button id="fullscreenBtn">Fullscreen</button>
+    </div>
+
+    <div class="panel">
+      <label class="uploadBtn">
+        Upload Picture
+        <input id="imageUpload" type="file" accept="image/*" />
+      </label>
+
+      <div class="row">
+        <label>Opacity</label>
+        <input id="opacityRange" type="range" min="0.1" max="1" step="0.05" value="0.55" />
+      </div>
+
+      <div class="row">
+        <label>Size</label>
+        <input id="scaleRange" type="range" min="0.2" max="3" step="0.05" value="1" />
+      </div>
+
+      <div class="row">
+        <label>Rotate</label>
+        <input id="rotateRange" type="range" min="-180" max="180" step="1" value="0" />
+      </div>
+
+      <div class="buttons">
+        <button id="lockBtn">Lock Image</button>
+        <button id="resetBtn">Reset</button>
+        <button id="switchBtn">Switch Camera</button>
+      </div>
+
+      <p class="hint">
+        Tip: Upload an image, lower opacity, place your phone above paper, then trace the lines.
+      </p>
+    </div>
+
+    <div id="message">
+      Allow camera access to start.
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
